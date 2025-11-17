@@ -1,0 +1,201 @@
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+type Language = 'en' | 'fr' | 'pidgin';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+}
+
+const translations = {
+  en: {
+    welcome: 'Welcome to CamShop',
+    tagline: 'Cameroon\'s Premier Multi-Vendor Marketplace',
+    startSelling: 'Start Selling',
+    shopNow: 'Shop Now',
+    vendorLogin: 'Vendor Login',
+    adminLogin: 'Admin Login',
+    forVendors: 'For Vendors',
+    forCustomers: 'For Customers',
+    createStorefront: 'Create Your Storefront',
+    manageProducts: 'Manage Products & Orders',
+    acceptPayments: 'Accept MTN MoMo & Orange Money',
+    communicateCustomers: 'Communicate via WhatsApp/SMS',
+    shopLocal: 'Shop from Local Vendors',
+    securePayments: 'Secure Mobile Money Payments',
+    fastDelivery: 'Fast Delivery',
+    support247: '24/7 Customer Support',
+    products: 'Products',
+    orders: 'Orders',
+    analytics: 'Analytics',
+    settings: 'Settings',
+    messages: 'Messages',
+    dashboard: 'Dashboard',
+    addProduct: 'Add Product',
+    viewAll: 'View All',
+    recentOrders: 'Recent Orders',
+    topProducts: 'Top Products',
+    revenue: 'Revenue',
+    customers: 'Customers',
+    pending: 'Pending',
+    processing: 'Processing',
+    completed: 'Completed',
+    cancelled: 'Cancelled',
+    sendMessage: 'Send Message',
+    whatsapp: 'WhatsApp',
+    sms: 'SMS',
+    cart: 'Cart',
+    checkout: 'Checkout',
+    total: 'Total',
+    subtotal: 'Subtotal',
+    shipping: 'Shipping',
+    payWith: 'Pay with',
+    placeOrder: 'Place Order',
+    search: 'Search products...',
+    categories: 'Categories',
+    allCategories: 'All Categories',
+    price: 'Price',
+    addToCart: 'Add to Cart',
+    buyNow: 'Buy Now',
+    description: 'Description',
+    reviews: 'Reviews',
+    vendor: 'Vendor',
+    inStock: 'In Stock',
+    outOfStock: 'Out of Stock',
+  },
+  fr: {
+    welcome: 'Bienvenue sur CamShop',
+    tagline: 'Le Premier Marché Multi-Vendeurs du Cameroun',
+    startSelling: 'Commencer à Vendre',
+    shopNow: 'Acheter Maintenant',
+    vendorLogin: 'Connexion Vendeur',
+    adminLogin: 'Connexion Admin',
+    forVendors: 'Pour les Vendeurs',
+    forCustomers: 'Pour les Clients',
+    createStorefront: 'Créez Votre Vitrine',
+    manageProducts: 'Gérer Produits et Commandes',
+    acceptPayments: 'Accepter MTN MoMo et Orange Money',
+    communicateCustomers: 'Communiquer via WhatsApp/SMS',
+    shopLocal: 'Acheter chez des Vendeurs Locaux',
+    securePayments: 'Paiements Mobile Money Sécurisés',
+    fastDelivery: 'Livraison Rapide',
+    support247: 'Support Client 24/7',
+    products: 'Produits',
+    orders: 'Commandes',
+    analytics: 'Analyses',
+    settings: 'Paramètres',
+    messages: 'Messages',
+    dashboard: 'Tableau de Bord',
+    addProduct: 'Ajouter un Produit',
+    viewAll: 'Voir Tout',
+    recentOrders: 'Commandes Récentes',
+    topProducts: 'Meilleurs Produits',
+    revenue: 'Revenu',
+    customers: 'Clients',
+    pending: 'En Attente',
+    processing: 'En Cours',
+    completed: 'Terminé',
+    cancelled: 'Annulé',
+    sendMessage: 'Envoyer Message',
+    whatsapp: 'WhatsApp',
+    sms: 'SMS',
+    cart: 'Panier',
+    checkout: 'Commander',
+    total: 'Total',
+    subtotal: 'Sous-total',
+    shipping: 'Livraison',
+    payWith: 'Payer avec',
+    placeOrder: 'Passer Commande',
+    search: 'Rechercher des produits...',
+    categories: 'Catégories',
+    allCategories: 'Toutes Catégories',
+    price: 'Prix',
+    addToCart: 'Ajouter au Panier',
+    buyNow: 'Acheter',
+    description: 'Description',
+    reviews: 'Avis',
+    vendor: 'Vendeur',
+    inStock: 'En Stock',
+    outOfStock: 'Rupture de Stock',
+  },
+  pidgin: {
+    welcome: 'Welkom for CamShop',
+    tagline: 'Cameroon First Multi-Vendor Marketplace',
+    startSelling: 'Start Sell',
+    shopNow: 'Go Buy Now',
+    vendorLogin: 'Vendor Login',
+    adminLogin: 'Admin Login',
+    forVendors: 'For Vendors',
+    forCustomers: 'For Customers',
+    createStorefront: 'Create Your Shop',
+    manageProducts: 'Manage Products & Orders',
+    acceptPayments: 'Collect MTN MoMo & Orange Money',
+    communicateCustomers: 'Talk with Customers via WhatsApp/SMS',
+    shopLocal: 'Buy from Local Vendors',
+    securePayments: 'Secure Mobile Money Payments',
+    fastDelivery: 'Fast Delivery',
+    support247: '24/7 Customer Support',
+    products: 'Products',
+    orders: 'Orders',
+    analytics: 'Analytics',
+    settings: 'Settings',
+    messages: 'Messages',
+    dashboard: 'Dashboard',
+    addProduct: 'Add Product',
+    viewAll: 'See All',
+    recentOrders: 'Recent Orders',
+    topProducts: 'Top Products',
+    revenue: 'Money Wey You Don Make',
+    customers: 'Customers',
+    pending: 'Waiting',
+    processing: 'Dey Process',
+    completed: 'Done',
+    cancelled: 'Cancel',
+    sendMessage: 'Send Message',
+    whatsapp: 'WhatsApp',
+    sms: 'SMS',
+    cart: 'Cart',
+    checkout: 'Checkout',
+    total: 'Total',
+    subtotal: 'Subtotal',
+    shipping: 'Delivery',
+    payWith: 'Pay with',
+    placeOrder: 'Place Order',
+    search: 'Find products...',
+    categories: 'Categories',
+    allCategories: 'All Categories',
+    price: 'Price',
+    addToCart: 'Add for Cart',
+    buyNow: 'Buy Now',
+    description: 'Description',
+    reviews: 'Reviews',
+    vendor: 'Vendor',
+    inStock: 'E Dey',
+    outOfStock: 'E Don Finish',
+  },
+};
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [language, setLanguage] = useState<Language>('en');
+
+  const t = (key: string): string => {
+    return translations[language][key as keyof typeof translations.en] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (!context) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};
